@@ -11,8 +11,8 @@
     "utilities"
   ],
   "description": "Spine runs a small service or project business from enquiry to quote, job, invoice, payment and the books. The double-entry accounting is derived from what you do, so the books keep themselves.",
-  "tipi_version": 5,
-  "version": "1.0.0-beta.8",
+  "tipi_version": 6,
+  "version": "1.0.0-beta.9",
   "source": "https://github.com/haribrothers/spine",
   "website": "https://spine.h4loom.com",
   "exposable": true,
@@ -87,8 +87,43 @@
       "hint": "Encrypts backups. Keep it somewhere other than this machine: without it an encrypted backup can't be restored.",
       "required": false,
       "env_variable": "SPINE_BACKUP_PASSPHRASE"
+    },
+    {
+      "type": "text",
+      "label": "Backup storage (S3 bucket)",
+      "hint": "Optional. Where Spine can send encrypted backups: AWS S3, Cloudflare R2, Backblaze B2 or another S3-compatible service. It needs the backup passphrase and both keys too.",
+      "placeholder": "s3://my-bucket/spine",
+      "required": false,
+      "env_variable": "SPINE_BACKUP_REMOTE"
+    },
+    {
+      "type": "text",
+      "label": "Backup storage address",
+      "hint": "Leave empty for AWS S3.",
+      "placeholder": "https://<account>.r2.cloudflarestorage.com",
+      "required": false,
+      "env_variable": "SPINE_BACKUP_REMOTE_ENDPOINT"
+    },
+    {
+      "type": "text",
+      "label": "Backup storage region",
+      "hint": "Leave empty for Cloudflare R2. For AWS S3 or Backblaze B2, the bucket's region, e.g. eu-west-1.",
+      "required": false,
+      "env_variable": "SPINE_BACKUP_REMOTE_REGION"
+    },
+    {
+      "type": "password",
+      "label": "Backup storage access key",
+      "required": false,
+      "env_variable": "SPINE_BACKUP_REMOTE_ACCESS_KEY"
+    },
+    {
+      "type": "password",
+      "label": "Backup storage secret key",
+      "required": false,
+      "env_variable": "SPINE_BACKUP_REMOTE_SECRET_KEY"
     }
   ],
   "created_at": 1794835200000,
-  "updated_at": 1798266654000
+  "updated_at": 1798353905632
 }

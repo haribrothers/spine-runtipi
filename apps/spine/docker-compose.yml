@@ -6,7 +6,7 @@
 # this app's own network.
 services:
   spine:
-    image: ghcr.io/haribrothers/spine-proxy:1.0.0-beta.8
+    image: ghcr.io/haribrothers/spine-proxy:1.0.0-beta.9
     depends_on:
       - api
       - web
@@ -22,7 +22,7 @@ services:
       internal_port: 7746
 
   api:
-    image: ghcr.io/haribrothers/spine-api:1.0.0-beta.8
+    image: ghcr.io/haribrothers/spine-api:1.0.0-beta.9
     depends_on:
       spine-db:
         condition: service_healthy
@@ -37,6 +37,11 @@ services:
       SMTP_PASSWORD: ${SPINE_SMTP_PASSWORD:-}
       SMTP_FROM: ${SPINE_SMTP_FROM:-}
       BACKUP_PASSPHRASE: ${SPINE_BACKUP_PASSPHRASE:-}
+      BACKUP_REMOTE: ${SPINE_BACKUP_REMOTE:-}
+      BACKUP_REMOTE_ENDPOINT: ${SPINE_BACKUP_REMOTE_ENDPOINT:-}
+      BACKUP_REMOTE_REGION: ${SPINE_BACKUP_REMOTE_REGION:-auto}
+      BACKUP_REMOTE_ACCESS_KEY: ${SPINE_BACKUP_REMOTE_ACCESS_KEY:-}
+      BACKUP_REMOTE_SECRET_KEY: ${SPINE_BACKUP_REMOTE_SECRET_KEY:-}
       VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
       VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
       VAPID_SUBJECT: mailto:admin@localhost
@@ -54,7 +59,7 @@ services:
       start_period: 60s
 
   web:
-    image: ghcr.io/haribrothers/spine-web:1.0.0-beta.8
+    image: ghcr.io/haribrothers/spine-web:1.0.0-beta.9
     depends_on:
       api:
         condition: service_healthy

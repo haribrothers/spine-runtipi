@@ -21,7 +21,7 @@ Spine then appears in the app store.
    - With Runtipi's local subdomain: turn on **expose locally**, and enter `https://spine.<your local domain>`, for example `https://spine.tipi.lan`.
    - With your own domain exposed through Runtipi: `https://spine.example.com`.
    - On the port only: `http://<the server's IP>:7746`.
-3. Optional: your email server (to send quotes, invoices and invitations) and a backup passphrase.
+3. Optional: your email server (to send quotes, invoices and invitations), a backup passphrase, and storage such as Cloudflare R2 that Spine can send encrypted backups to.
 4. Install. The first start takes a minute or two while the images download and the database is set up.
 
 Open the address and create your account: the first person to sign up owns the business, and Spine is invite-only from then on.
